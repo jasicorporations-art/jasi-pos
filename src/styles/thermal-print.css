@@ -1,0 +1,235 @@
+/**
+ * Tickets térmicos (80 mm estándar, fallback 58 mm).
+ * Incluye @media print: márgenes cero y sin color de fondo para no desperdiciar papel.
+ * utf-8 en documento HTML para RD$, €, ñ, etc.
+ */
+
+.thermal-sheet {
+  --paper-width-mm: 80;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--paper-width-mm) * 1mm);
+  margin: 0 auto;
+  padding: 2mm 3mm 4mm;
+  background: #fff;
+  color: #111;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.thermal-sheet.thermal-w-80 {
+  --paper-width-mm: 80;
+  max-width: 80mm;
+}
+
+.thermal-sheet.thermal-w-58 {
+  --paper-width-mm: 58;
+  max-width: 58mm;
+  font-size: 10px;
+}
+
+.thermal-sheet * {
+  box-sizing: border-box;
+}
+
+.thermal-logo-wrap {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.thermal-logo-wrap img {
+  max-height: 44px;
+  max-width: 85%;
+  object-fit: contain;
+}
+
+.thermal-logo-fallback {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 4px 0;
+  border-bottom: 2px solid #111;
+  display: inline-block;
+  min-width: 60%;
+}
+
+.thermal-center {
+  text-align: center;
+}
+
+.thermal-muted {
+  color: #444;
+  font-size: 10px;
+}
+
+.thermal-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 6px 0 2px;
+}
+
+.thermal-divider {
+  border: none;
+  border-top: 1px dashed #333;
+  margin: 8px 0;
+}
+
+.thermal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.thermal-table th {
+  text-align: left;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #333;
+  border-bottom: 1px solid #111;
+  padding: 4px 2px 3px 0;
+}
+
+.thermal-table td {
+  vertical-align: top;
+  padding: 4px 2px 3px 0;
+  border-bottom: 1px solid #e8e8e8;
+  word-break: break-word;
+}
+
+.thermal-col-qty {
+  width: 10%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.thermal-col-desc {
+  width: 42%;
+  padding-right: 4px;
+}
+
+.thermal-col-price,
+.thermal-col-total {
+  width: 24%;
+  text-align: right;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+}
+
+.thermal-totals {
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.thermal-totals-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 11px;
+}
+
+.thermal-totals-row strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.thermal-totals-grand {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 2px solid #111;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.thermal-footer {
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #999;
+  font-size: 11px;
+}
+
+.thermal-qr {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.thermal-qr svg {
+  display: block;
+}
+
+.thermal-meta {
+  font-size: 9px;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* Vista previa en pantalla (fuera de impresión) */
+@media screen {
+  .thermal-print-preview-wrap {
+    background: #1e293b;
+    padding: 16px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* Impresión: sin márgenes del navegador ni decoración de página */
+@media print {
+  @page {
+    size: auto;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* En el documento iframe de react-to-print, el cuerpo solo contiene el ticket. */
+  .thermal-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none !important;
+    width: calc(var(--paper-width-mm) * 1mm) !important;
+    margin: 0 !important;
+    padding: 1mm 2mm 3mm !important;
+    page-break-after: always;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .thermal-print-offscreen {
+    position: static !important;
+    left: auto !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Contenedor oculto en pantalla para react-to-print (clonado antes de imprimir) */
+.thermal-print-offscreen {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 80mm;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.thermal-print-offscreen.thermal-mount-58mm {
+  width: 58mm;
+}

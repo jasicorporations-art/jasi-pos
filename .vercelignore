@@ -1,0 +1,28 @@
+# Sin .git, Vercel CLI sube casi todo el disco del proyecto; esto evita ~GB y fallos TLS en uploads largos.
+# Vercel ejecuta npm install + build en sus servidores: no subas node_modules ni artefactos locales.
+
+node_modules
+.pnpm-store
+.yarn
+.yarn/cache
+.npm
+**/.cache
+
+dist
+release
+out
+*.tsbuildinfo
+
+coverage
+.turbo
+.vercel/output
+
+.env
+.env.*
+!.env.example
+.DS_Store
+
+.git
+.idea
+.vscode
+*.log
